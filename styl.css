@@ -1,0 +1,62 @@
+/* Ruchy Browna 2D – symulacja Monte-Carlo
+   Dawid Lubański, grupa 6, nr albumu 183632 – arkusz stylów (ciemny motyw) */
+:root {
+  --tlo: #12131a; --karta: #1a1c26; --linia: #2c2f3d; --tekst: #e4e2dc; --szary: #9a98a6;
+  --akcent: #f5a524; --akcent2: #38bdf8; --siatka: #262937; --pole: #12131a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--tlo); color: var(--tekst);
+       font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+header { padding: 18px 28px 14px; border-bottom: 1px solid var(--linia); background: linear-gradient(90deg, #1d1a2b, #12131a 60%);
+         display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; }
+header h1 { margin: 0; font-size: 24px; color: var(--akcent); letter-spacing: .01em; }
+header .pod { color: var(--szary); }
+header .autor { margin-left: auto; font-size: 13px; color: var(--szary); }
+.uklad { display: grid; grid-template-columns: 270px 1fr; gap: 16px; padding: 16px 28px; }
+.wykresy { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; min-width: 0; align-items: start; }
+.karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+.karta h2 { margin: 0 0 10px; font-size: 15px; color: var(--akcent2); font-weight: 600; }
+.karta h2 + p { margin-top: -4px; }
+label { display: block; font-size: 13px; color: var(--szary); margin: 8px 0 3px; }
+input[type=number], input[type=text] { width: 100%; padding: 6px 8px; border: 1px solid var(--linia); border-radius: 4px;
+    font: 14px Consolas, "Courier New", monospace; background: var(--pole); color: var(--tekst); }
+input:focus { outline: 1px solid var(--akcent); border-color: var(--akcent); }
+.presety { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 5px; }
+.presety button { padding: 4px 0; font-size: 12px; }
+button { cursor: pointer; border: 1px solid var(--linia); background: #232633; border-radius: 4px; padding: 7px 10px;
+         font: inherit; color: var(--tekst); }
+button:hover { border-color: var(--akcent); color: var(--akcent); }
+button.glowny { background: var(--akcent); color: #1a1406; border-color: var(--akcent); font-weight: 600; }
+button.glowny:hover { filter: brightness(1.12); color: #1a1406; }
+button:disabled { opacity: .5; cursor: default; }
+.rzad { display: flex; gap: 6px; margin-top: 10px; }
+.rzad button { flex: 1; }
+input[type=range] { width: 100%; accent-color: var(--akcent); }
+table.wyn { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.wyn td { padding: 4px 0; border-bottom: 1px dotted var(--linia); }
+table.wyn td:last-child { text-align: right; font: 12.5px Consolas, monospace; white-space: nowrap; }
+table.wyn td:first-child { white-space: nowrap; padding-right: 8px; }
+canvas { width: 100%; display: block; background: #0f1016; border: 1px solid var(--siatka); border-radius: 4px; }
+#cTraj { aspect-ratio: 1 / 1; }
+#cS { aspect-ratio: 4 / 3; }
+#cSeria { aspect-ratio: 16 / 7; }
+.opis { font-size: 13px; color: var(--szary); margin: 6px 0 0; }
+.dol { padding: 0 28px 16px; display: grid; gap: 16px; }
+.seria-gora { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 12px; }
+.seria-gora label { margin: 0 0 3px; }
+.seria-gora input { width: 110px; }
+#pasek { flex: 1; min-width: 160px; height: 8px; background: var(--siatka); border-radius: 4px; overflow: hidden; align-self: center; }
+#pasek div { height: 100%; width: 0; background: var(--akcent); transition: width .2s; }
+.seria-dane { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+table.tab { width: 100%; border-collapse: collapse; font: 12.5px Consolas, monospace; }
+table.tab th { background: #232633; color: var(--akcent); font-family: "Segoe UI", sans-serif; font-weight: 600; padding: 5px; border: 1px solid var(--linia); }
+table.tab tr:hover td { background: #20222e; }
+table.tab td { padding: 4px 6px; border: 1px solid var(--linia); text-align: right; }
+.wzory { font-family: Cambria, "Times New Roman", serif; font-size: 16px; background: #15161f; border-left: 3px solid var(--akcent);
+         padding: 8px 14px; margin: 8px 0; line-height: 1.8; }
+footer { text-align: center; font-size: 12px; color: var(--szary); padding: 8px 0 20px; }
+@media (max-width: 1000px) {
+  .uklad { grid-template-columns: 1fr; padding: 12px; }
+  .wykresy, .seria-dane { grid-template-columns: 1fr; }
+  .dol { padding: 0 12px 12px; }
+}

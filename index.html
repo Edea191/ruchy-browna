@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruchy Browna 2D – symulacja Monte-Carlo</title>
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header>
+  <h1>Ruchy Browna 2D</h1>
+  <span class="pod">symulacja metodą Monte-Carlo · Fizyka, zadanie 10</span>
+  <span class="autor">Dawid Lubański · grupa 6 · nr albumu 183632</span>
+</header>
+
+<div class="uklad">
+  <aside>
+    <div class="karta">
+      <h2>Parametry</h2>
+      <label for="n">Liczba kroków n (max 10¹⁰)</label>
+      <input id="n" type="number" value="1000" min="1" max="10000000000">
+      <div class="presety">
+        <button data-n="100">10²</button><button data-n="1000">10³</button><button data-n="10000">10⁴</button><button data-n="100000">10⁵</button><button data-n="1000000">10⁶</button><button data-n="10000000">10⁷</button><button data-n="100000000">10⁸</button><button data-n="1000000000">10⁹</button><button data-n="10000000000">10¹⁰</button>
+      </div>
+      <label for="r">Długość kroku r</label>
+      <input id="r" type="number" value="1" min="0.01" step="0.1">
+      <label for="ziarno">Ziarno generatora (puste = losowe)</label>
+      <input id="ziarno" type="text" placeholder="np. 183632">
+      <label for="tempo">Tempo animacji</label>
+      <input id="tempo" type="range" min="1" max="10" value="5">
+      <div class="rzad">
+        <button id="bAnim" class="glowny">▶ Animuj</button>
+        <button id="bOdRazu">Licz od razu</button>
+      </div>
+      <div class="rzad"><button id="bStop">■ Stop</button></div>
+    </div>
+
+    <div class="karta" style="margin-top:16px">
+      <h2>Wyniki</h2>
+      <table class="wyn">
+        <tr><td>zapis</td><td id="wMet">–</td></tr>
+        <tr><td>krok k</td><td id="wK">–</td></tr>
+        <tr><td>x<sub>k</sub></td><td id="wX">–</td></tr>
+        <tr><td>y<sub>k</sub></td><td id="wY">–</td></tr>
+        <tr><td>s = √(x²+y²)</td><td id="wS">–</td></tr>
+        <tr><td>teoria r√k</td><td id="wT">–</td></tr>
+        <tr><td>s max</td><td id="wMax">–</td></tr>
+        <tr><td>droga L = k·r</td><td id="wL">–</td></tr>
+      </table>
+    </div>
+
+    <div class="karta" style="margin-top:16px">
+      <h2>Zapis danych</h2>
+      <div class="rzad" style="margin-top:0"><button id="bXls">brown.xls</button><button id="bCsv">CSV</button></div>
+      <div class="rzad"><button id="bPng">Wykres trajektorii (PNG)</button></div>
+      <p class="opis">brown.xls – kolumny k, x, y, s oddzielone tabulatorem (jak w programie z instrukcji), przecinek dziesiętny.</p>
+    </div>
+  </aside>
+
+  <div class="wykresy">
+    <div class="karta">
+      <h2>Trajektoria cząsteczki</h2>
+      <canvas id="cTraj"></canvas>
+      <p class="opis">Kolor linii zmienia się wraz z numerem kroku (od błękitnego przez fioletowy do bursztynowego).
+        Przerywany okrąg ma promień r√n, czerwona strzałka to wektor przesunięcia.
+        Dla n &gt; 10⁶ wykres pokazuje 1 mln punktów (co m-ty krok), a dla n &gt; 10⁸ odcinki po m kroków losowane z rozkładu normalnego.</p>
+    </div>
+    <div class="karta">
+      <h2>Odległość od startu w funkcji czasu</h2>
+      <canvas id="cS"></canvas>
+      <p class="opis">s(k) dla bieżącej cząsteczki oraz krzywa teoretyczna r√k (czas jest proporcjonalny do liczby kroków).</p>
+    </div>
+  </div>
+</div>
+
+<div class="dol">
+  <div class="karta">
+    <h2>Seria n = 10² … 10¹⁰</h2>
+    <p class="opis" style="margin-bottom:10px">Dla każdego n liczonych jest M niezależnych cząsteczek. Do n = 10⁶ każdy krok jest losowany osobno.
+      Dla n ≥ 10⁷ położenie końcowe losuję z rozkładu normalnego N(0, n·r²/2) dla x i y (centralne twierdzenie graniczne),
+      bo jawne liczenie trwałoby za długo.</p>
+    <div class="seria-gora">
+      <div><label for="M">Liczba cząsteczek M</label><input id="M" type="number" value="100" min="10" max="1000"></div>
+      <button id="bSeria" class="glowny">Policz serię</button>
+      <button id="bSeriaXls">Wyniki serii (.xls)</button>
+      <div id="pasek"><div></div></div>
+      <span id="seriaInfo" class="opis" style="margin:0"></span>
+    </div>
+    <div class="seria-dane">
+      <div style="overflow-x:auto">
+        <table class="tab" id="tSeria">
+          <thead><tr><th>n</th><th>metoda</th><th>x<sub>n</sub></th><th>y<sub>n</sub></th><th>s (1 cz.)</th>
+            <th>⟨s⟩ ± u</th><th>s<sub>RMS</sub> ± u</th><th>r√n</th><th>s<sub>RMS</sub>/r√n</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div><canvas id="cSeria"></canvas><p class="opis" id="dopasowanie"></p></div>
+    </div>
+  </div>
+
+  <div class="karta">
+    <h2>Model</h2>
+    <p style="margin:0">Cząsteczka startuje z punktu (0, 0) i w każdym kroku przesuwa się o odcinek r w losowym kierunku.
+      Kąt φ losuję z rozkładu jednostajnego na przedziale ⟨0; 2π).</p>
+    <div class="wzory">
+      φ<sub>k</sub> = 2π · U<sub>k</sub>, &nbsp; U<sub>k</sub> ∈ ⟨0; 1)<br>
+      x<sub>k</sub> = x<sub>k−1</sub> + r · cos φ<sub>k</sub>, &nbsp;&nbsp; y<sub>k</sub> = y<sub>k−1</sub> + r · sin φ<sub>k</sub><br>
+      s = √(x<sub>n</sub>² + y<sub>n</sub>²), &nbsp;&nbsp; ⟨s²⟩ = n · r² &nbsp;⇒&nbsp; s<sub>RMS</sub> = r√n
+    </div>
+  </div>
+</div>
+
+<footer>Dawid Lubański · grupa 6 · nr albumu 183632 · rok akad. 2026/2027, semestr 3</footer>
+
+<script src="symulacja.js"></script>
+</body>
+</html>
